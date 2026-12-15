@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coreair site tools</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#262c2f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#16191b);--card:light-dark(#fff,#22272a);--ink:light-dark(#1f2427,#eef0ec);--mut:light-dark(#5b6366,#a6adb0);--line:light-dark(#d9ddd6,#353b3f)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#262c2f;color:#eef0ec;padding:22px 16px 18px;border-bottom:4px solid #2f9e4f}
+.w{max-width:720px;margin:auto}h1{margin:0;font-size:34px;line-height:1.1}header p{margin:6px 0 0;color:#b9c0c2}
+main{max-width:720px;margin:auto;padding:16px;display:grid;gap:12px}
+a.t{display:block;background:var(--card);border:1px solid var(--line);border-left:6px solid #2f9e4f;border-radius:12px;padding:16px;color:inherit;text-decoration:none;min-height:44px}
+a.t b{font-size:20px;display:block}a.t span{color:var(--mut)}
+.note{color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Coreair site tools</h1><p>Ductwork calculators that work with no signal</p></div></header>
+<main>
+<a class="t" href="set-calculator.html"><b>Round duct set calculator</b><span>Lindab Safe BU / BFU bends + spiral straight</span></a>
+<a class="t" href="rect-set-calculator.html"><b>Rectangular duct set calculator</b><span>Radius or square bends, works back to the bend angle</span></a>
+<p class="note">To keep these on your phone: open this page once with signal, then use your browser menu → <b>Add to Home screen</b> (Chrome) or Share → <b>Add to Home Screen</b> (Safari). After that the calculators open from the icon, even offline.</p>
+</main>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

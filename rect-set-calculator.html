@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rectangular duct set calculator</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#262c2f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#16191b);--card:light-dark(#ffffff,#22272a);--ink:light-dark(#1f2427,#eef0ec);--mut:light-dark(#5b6366,#a6adb0);--line:light-dark(#d9ddd6,#353b3f);--ch:#262c2f;--gr:#2f9e4f;--grl:light-dark(#e3f3e7,#1d3324);--warn:light-dark(#9a3b12,#ffb08a);--warnbg:light-dark(#fdeee6,#3a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1{line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ch);color:#eef0ec;padding:18px 16px 16px;border-bottom:4px solid var(--gr)}
+header .w{max-width:980px;margin:auto}
+header h1{font-size:clamp(26px,6vw,38px);font-weight:700}
+header p{margin:6px 0 0;color:#b9c0c2;font-size:15px}
+main{max-width:980px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.l{display:block;font-weight:600;margin:14px 0 6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.seg button{min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-weight:600;font-size:16px;cursor:pointer;padding:0 4px}
+.seg button[aria-pressed=true]{background:var(--gr);border-color:var(--gr);color:#fff}
+.mode button[aria-pressed=true]{background:var(--ch);border-color:var(--ch)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line);margin:-4px 0 4px}
+.tabs button{min-height:48px;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;font-weight:700;font-size:17px;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gr)}
+input{width:100%;min-height:48px;font-size:18px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--gr);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row2 .l{margin-top:10px}
+.hint{color:var(--mut);font-size:14px;margin-top:4px}
+.err{color:var(--warn);font-size:14px;margin-top:4px}
+[hidden]{display:none!important}
+</style>
+<div id="nojs" style="background:#fdeee6;color:#9a3b12;padding:12px 16px;font-weight:600;text-align:center">This calculator needs to be opened in a web browser (Chrome or Safari) to work, not in an email, WhatsApp or file preview.</div><header><div class="w"><h1>Rectangular duct set calculator</h1><p>Two radius bends + a straight section, measured on the centreline</p><a href="./" style="display:inline-block;margin-top:8px;color:#9fd8ae;font-size:15px">← All Coreair tools</a></div></header>
+<main>
+<section class="card" aria-label="Inputs">
+<div class="tabs" role="tablist" id="kind"><button type="button" role="tab" data-k="r" aria-selected="true">Radius bends</button><button type="button" role="tab" data-k="q" aria-selected="false">Square bends</button></div>
+<span class="l" id="mL">Solve for</span>
+<div class="seg mode" role="group" aria-labelledby="mL" id="mode">
+<button type="button" data-m="s" aria-pressed="true">Straight length</button><button type="button" data-m="a">Bend angle</button>
+</div>
+
+<div class="row2">
+<div><label class="l" for="w">Width – side that turns (mm)</label><input id="w" type="number" inputmode="decimal" min="1" value="600"></div>
+<div><label class="l" for="d">Depth (mm)</label><input id="d" type="number" inputmode="decimal" min="1" value="400"></div>
+</div>
+<div class="hint">The width is the cheek side, in the same plane as the offset.</div>
+
+<label class="l" for="o">Offset, centre to centre (mm)</label>
+<input id="o" type="number" inputmode="decimal" min="1" value="500">
+
+<div id="angBox">
+<span class="l" id="aL">Bend angle</span>
+<div class="seg" role="group" aria-labelledby="aL" id="angles">
+<button type="button" data-a="15">15°</button><button type="button" data-a="22.5">22.5°</button><button type="button" data-a="30">30°</button><button type="button" data-a="45">45°</button><button type="button" data-a="60">60°</button><button type="button" data-a="90">90°</button>
+</div>
+<input id="a" type="number" inputmode="decimal" min="1" max="90" step="0.5" value="45" aria-label="Bend angle in degrees" style="margin-top:8px">
+</div>
+
+<div id="knownBox" hidden>
+<span class="l" id="kL">I know the</span>
+<div class="seg" role="group" aria-labelledby="kL" id="known">
+<button type="button" data-k="s" aria-pressed="true">Straight length</button><button type="button" data-k="v">Advance</button>
+</div>
+<label class="l" for="kv" id="kvL">Straight, flange face to face (mm)</label>
+<input id="kv" type="number" inputmode="decimal" min="0" value="400">
+<div class="hint" id="kvH">The straight piece you have, or the length you want to fit.</div>
+</div>
+
+<div id="radBox"><div class="row2">
+<div><label class="l" for="r">Throat radius (mm)</label><input id="r" type="number" inputmode="decimal" min="0" value="100"></div>
+<div><label class="l" for="e">Throat extension each end (mm)</label><input id="e" type="number" inputmode="decimal" min="0" value="50"></div>
+</div>
+<div class="hint">The throat extension is the straight leg on each end of the bend, before the radius starts. Set both to your shop standard.</div></div>
+<div id="sqBox" hidden>
+<label class="l" for="q">Throat length each leg (mm)</label>
+<input id="q" type="number" inputmode="decimal" min="0" value="50">
+<div class="hint">For a mitred bend with a square throat and heel: measured along the throat (inside) edge, from the mitre corner to the flange.</div>
+</div>
+<div class="err" id="err"></div>
+</section>
+
+<style>
+.big{background:var(--grl);border-radius:12px;padding:14px 16px}
+.big .k{font-weight:600;color:var(--mut);font-size:15px}
+.big .v{font-size:clamp(44px,11vw,64px);font-weight:700;line-height:1}
+.big .v small{font-size:22px;font-weight:600;color:var(--mut)}
+.big .s{font-size:15px;color:var(--mut);margin-top:4px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
+dl div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+dt{font-size:14px;color:var(--mut)}dd{margin:0;font-size:21px;font-weight:700}
+h2{font-size:17px;margin:18px 0 0}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:500}
+svg{display:block;width:100%;height:auto;margin-top:14px}
+.copy{margin-top:14px;min-height:46px;width:100%;background:var(--ch);color:#fff;border:0;border-radius:10px;font-weight:600;cursor:pointer}
+</style>
+<section class="card" aria-live="polite">
+<div class="big"><div class="k" id="bigK">Straight length</div><div class="v" id="big">–</div><div class="s" id="bigS"></div></div>
+<div id="warn"></div>
+<svg id="pic" viewBox="0 0 400 270" role="img" aria-label="Scaled drawing of the set"></svg>
+<dl id="setDl">
+<div><dt>Bend angle</dt><dd id="rA">–</dd></div>
+<div><dt>Straight (face to face)</dt><dd id="rS">–</dd></div>
+<div><dt>Travel (IP–IP)</dt><dd id="rT">–</dd></div>
+<div><dt>Advance (IP–IP)</dt><dd id="rV">–</dd></div>
+<div><dt>Take-off per bend (IP–face)</dt><dd id="rK">–</dd></div>
+<div><dt>Overall run, face to face</dt><dd id="rO">–</dd></div>
+</dl>
+<h2>Each bend – for marking out</h2>
+<dl>
+<div><dt id="m1">Centreline radius</dt><dd id="bR">–</dd></div>
+<div><dt id="m2">Heel radius</dt><dd id="bH">–</dd></div>
+<div><dt id="m3">Throat length (arc + ext.)</dt><dd id="bT">–</dd></div>
+<div><dt id="m4">Heel length (arc + ext.)</dt><dd id="bL">–</dd></div>
+</dl>
+<button type="button" class="copy" id="copy">Copy result</button>
+</section>
+
+<style>
+.ref{grid-column:1/-1}
+.ref summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.f{font-size:15px;color:var(--mut)}
+</style>
+<section class="card ref">
+<details><summary>How it's worked out</summary>
+<p class="f">Centreline radius R = throat radius + width ÷ 2. Take-off per bend (IP to flange face) = R × tan(angle ÷ 2) + throat extension. Travel = offset ÷ sin(angle). Straight = travel − 2 × take-off. Advance = offset ÷ tan(angle).</p>
+<p class="f">Square (mitred) bends: the corner sits on the mitre line, so take-off = width ÷ 2 × tan(angle ÷ 2) + throat length. Heel length each leg = throat length + width × tan(angle ÷ 2), and the mitre is cut at half the bend angle off square.</p>
+<p class="f">Bend angle from a known straight: solved by iteration, so any angle up to 90° works, not just the standard ones. Bend angle from a known advance: angle = tan⁻¹(offset ÷ advance).</p>
+<p class="f">Throat length = throat radius × angle (in radians) + 2 × extension. Heel length = (throat radius + width) × angle + 2 × extension. All lengths are flange face to flange face, with no allowance for gaskets or joint gaps.</p>
+</details>
+</section>
+</main>
+<script>
+{
+document.getElementById('nojs').remove();
+const $=id=>document.getElementById(id);
+const f=n=>Math.round(n).toLocaleString('en-GB');
+const fa=n=>(Math.round(n*10)/10).toLocaleString('en-GB')+'°';
+const rad=x=>x*Math.PI/180;
+let mode='s',known='s',last='';
+const fields=['w','d','o','a','kv','r','e','q'];let kind='r';
+try{const s=JSON.parse(localStorage.getItem('rectset'));if(s){fields.forEach(k=>{if(s[k]!=null)$(k).value=s[k]});mode=s.mode||'s';known=s.known||'s';kind=s.kind||'r';}}catch(e){}
+function press(sel,attr,val){for(const b of document.querySelectorAll(sel+' button'))b.setAttribute('aria-pressed',b.dataset[attr]===String(val));}
+function geo(A,O,R,E){const r=rad(A),T=O/Math.sin(r),t=R*Math.tan(r/2),K=t+E,S=T-2*K,V=A>=90?0:O/Math.tan(r);return{T,t,K,S,V};}
+function solveFromS(O,R,E,S){
+ const g=a=>geo(a,O,R,E).S-S;
+ if(g(90)>0)return{err:`Too short: even with 90° bends the straight would be ${f(geo(90,O,R,E).S)} mm.`};
+ if(g(0.5)<0)return{err:'Too long for this offset: the angle would be under 0.5°.'};
+ let lo=0.5,hi=90;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(g(m)>0)lo=m;else hi=m;}
+ return{A:(lo+hi)/2};
+}
+function draw(A,O,W,R,E,g,ok){
+ const svg=$('pic'),Wd=400,Hd=270,pad=24,dimW=70;
+ const r=rad(A),u=[Math.cos(r),Math.sin(r)];
+ const totX=2*g.K+g.V+W*Math.sin(r)/2+W/2,totY=O+W;
+ const s=Math.min((Wd-2*pad-dimW)/Math.max(totX,1),(Hd-2*pad-24)/Math.max(totY,1));
+ const x0=pad+((Wd-2*pad-dimW)-(2*g.K+g.V)*s)/2,y0=pad+W*s/2+((Hd-2*pad-24)-totY*s)/2;
+ const IP1=[x0+g.K*s,y0],IP2=[IP1[0]+g.V*s,y0+O*s];
+ const P=(p,d,k)=>[p[0]+d[0]*k*s,p[1]+d[1]*k*s];
+ const a0=P(IP1,[-1,0],g.K),a1=P(IP1,[-1,0],g.t),a2=P(IP1,u,g.t),a3=P(IP1,u,g.K);
+ const b0=P(IP2,u,-g.K),b1=P(IP2,u,-g.t),b2=P(IP2,[1,0],g.t),b3=P(IP2,[1,0],g.K);
+ const sw=Math.max(4,W*s),Rs=R*s;
+ const p=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);
+ const amb='#e0a030',grn='#2f9e4f';
+ let h='';
+ if(kind==='q'){const hw=sw/2,sn=Math.sin(r),cs=Math.cos(r);
+  const poly=(F0,n1,IP,F1,n2)=>{const dt=n1[0]*n2[0]+n1[1]*n2[1],m=[(n1[0]+n2[0])/(1+dt),(n1[1]+n2[1])/(1+dt)],ad=(q,n,k)=>[q[0]+n[0]*k,q[1]+n[1]*k];
+   const pts=[ad(F0,n1,hw),ad(IP,m,hw),ad(F1,n2,hw),ad(F1,n2,-hw),ad(IP,m,-hw),ad(F0,n1,-hw)];return `<polygon points="${pts.map(p).join(' ')}" fill="${amb}"/>`;};
+  h+=poly(a0,[0,-1],IP1,a3,[sn,-cs])+poly(b0,[-sn,cs],IP2,b3,[0,1]);}
+ else{h+=`<path d="M${p(a0)} L${p(a1)} A${Rs.toFixed(1)} ${Rs.toFixed(1)} 0 0 1 ${p(a2)} L${p(a3)}" fill="none" stroke="${amb}" stroke-width="${sw.toFixed(1)}"/>`;
+ h+=`<path d="M${p(b0)} L${p(b1)} A${Rs.toFixed(1)} ${Rs.toFixed(1)} 0 0 0 ${p(b2)} L${p(b3)}" fill="none" stroke="${amb}" stroke-width="${sw.toFixed(1)}"/>`;}
+ if(ok&&g.S>0)h+=`<path d="M${p(a3)} L${p(b0)}" stroke="${grn}" stroke-width="${sw.toFixed(1)}"/>`;
+ const face=(q,d)=>{const n=[-d[1],d[0]],hw=sw/2+3;return `<line x1="${(q[0]+n[0]*hw).toFixed(1)}" y1="${(q[1]+n[1]*hw).toFixed(1)}" x2="${(q[0]-n[0]*hw).toFixed(1)}" y2="${(q[1]-n[1]*hw).toFixed(1)}" stroke="currentColor" stroke-width="1.5"/>`;};
+ h+=face(a0,[1,0])+face(a3,u)+face(b0,u)+face(b3,[1,0]);
+ h+=`<polyline points="${p(a0)} ${p(IP1)} ${p(IP2)} ${p(b3)}" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>`;
+ h+=`<circle cx="${IP1[0].toFixed(1)}" cy="${IP1[1].toFixed(1)}" r="3.5" fill="#c0392b"/><circle cx="${IP2[0].toFixed(1)}" cy="${IP2[1].toFixed(1)}" r="3.5" fill="#c0392b"/>`;
+ const lab=(q,up,t)=>{const y=up?q[1]-sw/2-8:q[1]+sw/2+17;return `<line x1="${q[0].toFixed(1)}" y1="${(up?y+4:y-13).toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${(up?q[1]-5:q[1]+5).toFixed(1)}" stroke="#c0392b" stroke-width="1"/><text x="${q[0].toFixed(1)}" y="${y.toFixed(1)}" font-size="13" font-weight="700" fill="#c0392b" text-anchor="middle">${t}</text>`;};
+ h+=lab(IP1,true,'IP1')+lab(IP2,false,'IP2');
+ const dx=Wd-pad-14;
+ h+=`<line x1="${(b3[0]+6).toFixed(1)}" y1="${y0}" x2="${dx+6}" y2="${y0}" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 3"/>`;
+ h+=`<line x1="${(b3[0]+6).toFixed(1)}" y1="${IP2[1].toFixed(1)}" x2="${dx+6}" y2="${IP2[1].toFixed(1)}" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 3"/>`;
+ h+=`<line x1="${dx}" y1="${y0}" x2="${dx}" y2="${IP2[1].toFixed(1)}" stroke="currentColor" stroke-width="1.2"/>`;
+ h+=`<text x="${dx-6}" y="${((y0+IP2[1])/2+5).toFixed(1)}" font-size="13" font-weight="600" fill="currentColor" text-anchor="end">Offset ${f(O)}</text>`;
+ h+=`<rect x="${pad}" y="${Hd-20}" width="12" height="12" fill="${amb}"/><text x="${pad+18}" y="${Hd-10}" font-size="13" fill="currentColor">Bends</text><rect x="${pad+76}" y="${Hd-20}" width="12" height="12" fill="${grn}"/><text x="${pad+94}" y="${Hd-10}" font-size="13" fill="currentColor">Straight</text><circle cx="${pad+168}" cy="${Hd-14}" r="4" fill="#c0392b"/><text x="${pad+178}" y="${Hd-10}" font-size="13" fill="currentColor">IP = intersection point</text>`;
+ svg.innerHTML=h;
+}
+function set(id,v){$(id).textContent=v;}
+function calc(){
+ const v={};fields.forEach(k=>v[k]=parseFloat($(k).value));
+ try{const s={mode,known,kind};fields.forEach(k=>s[k]=$(k).value);localStorage.setItem('rectset',JSON.stringify(s));}catch(e){}
+ $('radBox').hidden=kind!=='r';$('sqBox').hidden=kind!=='q';
+ $('angBox').hidden=mode!=='s';$('knownBox').hidden=mode!=='a';
+ $('kvL').textContent=known==='s'?'Straight, flange face to face (mm)':'Advance, IP to IP along the run (mm)';
+ $('kvH').textContent=known==='s'?'The straight piece you have, or the length you want to fit.':'How far along the run the set moves, IP to IP.';
+ $('err').textContent='';$('warn').innerHTML='';
+ const bad=(m)=>{$('err').textContent=m;$('big').textContent='–';$('bigS').textContent='';$('pic').innerHTML='';};
+ if(!(v.w>0)||!(v.d>0))return bad('Enter the duct width and depth');
+ if(!(v.o>0))return bad('Enter an offset greater than 0');
+ if(kind==='r'&&!(v.r>=0&&v.e>=0))return bad('Throat radius and extension can’t be negative');
+ if(kind==='q'&&!(v.q>=0))return bad('Enter the throat length');
+ const R=kind==='q'?v.w/2:v.r+v.w/2,E=kind==='q'?v.q:v.e;let A;
+ if(mode==='s'){
+  if(!(v.a>0&&v.a<=90))return bad('Bend angle must be between 0 and 90°');A=v.a;
+ }else{
+  if(!(v.kv>=0))return bad('Enter the known '+(known==='s'?'straight length':'advance'));
+  if(known==='v'){A=v.kv===0?90:Math.atan2(v.o,v.kv)*180/Math.PI;}
+  else{const s=solveFromS(v.o,R,E,v.kv);if(s.err){bad('');$('warn').innerHTML=`<div class="warn">${s.err}</div>`;return;}A=s.A;}
+ }
+ const g=geo(A,v.o,R,E),ok=g.S>=0;
+ if(mode==='s'){
+  $('bigK').textContent='Straight length, flange face to face';
+  if(ok){$('big').innerHTML=f(g.S)+'<small> mm</small>';$('bigS').textContent=`${v.w} × ${v.d} straight, ${fa(A)} bends`;}
+  else{$('big').textContent='–';$('bigS').textContent='';}
+ }else{
+  $('bigK').textContent='Bend angle';
+  $('big').innerHTML=fa(A).replace('°','<small>°</small>');
+  $('bigS').textContent=ok?`Straight ${f(g.S)} mm face to face`:'';
+ }
+ let w='';
+ if(!ok){const mo=2*g.K*Math.sin(rad(A));w=`The bends clash: at ${fa(A)} with these bends the smallest offset is ${f(mo)} mm. Use a smaller angle${(kind==='r'?', a tighter throat radius or shorter extensions.':' or shorter throats.')}`;}
+ else if(mode==='a'&&known==='v'&&g.S<0.5)w='No straight needed: the bends join flange to flange.';
+ if(w)$('warn').innerHTML=`<div class="warn">${w}</div>`;
+ set('rA',fa(A));set('rS',ok?f(g.S):'clash');set('rT',f(g.T));set('rV',f(g.V));set('rK',f(g.K));set('rO',f(g.V+2*g.K));
+ const ar=rad(A);let mk;
+ if(kind==='r'){mk=[['Centreline radius',f(R)],['Heel radius',f(v.r+v.w)],['Throat length (arc + ext.)',f(v.r*ar+2*v.e)],['Heel length (arc + ext.)',f((v.r+v.w)*ar+2*v.e)]];}
+ else{const hl=v.q+v.w*Math.tan(ar/2);mk=[['Throat each leg',f(v.q)],['Heel each leg',f(hl)],['Mitre cut, off square',fa(A/2)],['Cheek: throat to heel',f(v.w)]];}
+ mk.forEach((m,i)=>{set('m'+(i+1),m[0]);set(['bR','bH','bT','bL'][i],m[1]);});
+ draw(A,v.o,v.w,R,E,g,ok);
+ last=`Rect set ${v.w}×${v.d}, offset ${f(v.o)}\nBends: 2 × ${fa(A)} ${kind==='q'?'square, throat '+f(v.q)+' each leg':'radius, throat r '+f(v.r)+', ext '+f(v.e)+' each end'}\nStraight (face to face): ${ok?f(g.S)+' mm':'bends clash'}\nTravel ${f(g.T)} · Advance ${f(g.V)} · Take-off ${f(g.K)}\nBend ${mk[2][0].toLowerCase()} ${mk[2][1]} · ${mk[3][0].toLowerCase()} ${mk[3][1]}`;
+}
+function tabs(){for(const b of document.querySelectorAll('#kind button'))b.setAttribute('aria-selected',b.dataset.k===kind);}
+tabs();press('#mode','m',mode);press('#known','k',known);
+$('kind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;tabs();calc();});press('#angles','a',$('a').value);
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;press('#mode','m',mode);calc();});
+$('known').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;known=b.dataset.k;press('#known','k',known);calc();});
+$('angles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('a').value=b.dataset.a;press('#angles','a',b.dataset.a);calc();});
+$('a').addEventListener('input',()=>{press('#angles','a',$('a').value);calc();});
+fields.filter(k=>k!=='a').forEach(k=>$(k).addEventListener('input',calc));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copy').textContent='Copied';}catch(e){$('copy').textContent='Copy not available here';}setTimeout(()=>$('copy').textContent='Copy result',1500);});
+calc();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

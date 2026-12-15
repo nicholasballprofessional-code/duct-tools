@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duct set calculator</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#262c2f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#16191b);--card:light-dark(#ffffff,#22272a);--ink:light-dark(#1f2427,#eef0ec);--mut:light-dark(#5b6366,#a6adb0);--line:light-dark(#d9ddd6,#353b3f);--ch:#262c2f;--gr:#2f9e4f;--grl:light-dark(#e3f3e7,#1d3324);--warn:light-dark(#9a3b12,#ffb08a);--warnbg:light-dark(#fdeee6,#3a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ch);color:#eef0ec;padding:18px 16px 16px;border-bottom:4px solid var(--gr)}
+header .w{max-width:980px;margin:auto}
+header h1{font-size:clamp(28px,6vw,40px);font-weight:700}
+header p{margin:6px 0 0;color:#b9c0c2;font-size:15px}
+main{max-width:980px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label.l{display:block;font-weight:600;margin:14px 0 6px}
+label.l:first-child{margin-top:0}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.seg button{min-height:48px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-weight:600;font-size:17px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gr);border-color:var(--gr);color:#fff}
+select,input{width:100%;min-height:48px;font-size:18px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--gr);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{color:var(--mut);font-size:14px;margin-top:4px}
+</style>
+<div id="nojs" style="background:#fdeee6;color:#9a3b12;padding:12px 16px;font-weight:600;text-align:center">This calculator needs to be opened in a web browser (Chrome or Safari) to work, not in an email, WhatsApp or file preview.</div><header><div class="w"><h1>Duct set calculator</h1><p>Two Lindab Safe bends + a straight piece of spiral duct</p><a href="./" style="display:inline-block;margin-top:8px;color:#9fd8ae;font-size:15px">← All Coreair tools</a></div></header>
+<main>
+<section class="card" aria-label="Inputs">
+<label class="l" id="angL">Bend angle</label>
+<div class="seg" role="group" aria-labelledby="angL" id="angles">
+<button type="button" data-a="15">15°</button><button type="button" data-a="30">30°</button><button type="button" data-a="45" aria-pressed="true">45°</button><button type="button" data-a="60">60°</button><button type="button" data-a="90">90°</button>
+</div>
+<label class="l" for="dia">Duct size Ø (mm)</label>
+<select id="dia"><option value="63">Ø63 — BU pressed</option><option value="80">Ø80 — BU pressed</option><option value="100">Ø100 — BU pressed</option><option value="112">Ø112 — BU pressed</option><option value="125">Ø125 — BU pressed</option><option value="140">Ø140 — BU pressed</option><option value="150">Ø150 — BU pressed</option><option value="160">Ø160 — BU pressed</option><option value="180">Ø180 — BU pressed</option><option value="200" selected>Ø200 — BU pressed</option><option value="224">Ø224 — BU pressed</option><option value="250">Ø250 — BFU segmented</option><option value="280">Ø280 — BFU segmented</option><option value="300">Ø300 — BFU segmented</option><option value="315">Ø315 — BFU segmented</option><option value="355">Ø355 — BFU segmented</option><option value="400">Ø400 — BFU segmented</option><option value="450">Ø450 — BFU segmented</option><option value="500">Ø500 — BFU segmented</option><option value="560">Ø560 — BFU segmented</option><option value="600">Ø600 — BFU segmented</option><option value="630">Ø630 — BFU segmented</option><option value="710">Ø710 — BFU segmented</option><option value="800">Ø800 — BFU segmented</option><option value="900">Ø900 — BFU segmented</option><option value="1000">Ø1000 — BFU segmented</option><option value="1120">Ø1120 — BFU segmented</option><option value="1250">Ø1250 — BFU segmented</option></select>
+<div class="hint" id="prod"></div>
+<label class="l" for="off">Offset, centre to centre (mm)</label>
+<input id="off" type="number" inputmode="decimal" min="1" value="300">
+<div class="hint" id="offErr" style="color:var(--warn)"></div>
+<div class="row2">
+<div><label class="l" for="ll">Bend take-off l (mm)</label><input id="ll" type="number" inputmode="decimal" min="0"></div>
+<div><label class="l" for="li">Insertion each end (mm)</label><input id="li" type="number" inputmode="decimal" min="0"></div>
+</div>
+<div class="hint">l = IP to spigot end, from Lindab tables. Insertion = duct over spigot to the stop bead. Both auto-fill. Overwrite them if your supplier's figures differ.</div>
+<button type="button" id="reset" style="margin-top:12px;min-height:44px;background:none;border:1px solid var(--line);border-radius:10px;padding:0 14px;cursor:pointer">Reset to Lindab values</button>
+</section>
+<style>
+.big{background:var(--grl);border-radius:12px;padding:14px 16px}
+.big .k{font-weight:600;color:var(--mut);font-size:15px}
+.big .v{font-size:clamp(44px,11vw,64px);font-weight:700;line-height:1;color:var(--ink)}
+.big .v small{font-size:22px;font-weight:600;color:var(--mut)}
+.big .s{font-size:15px;color:var(--mut);margin-top:4px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
+dl div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+dt{font-size:14px;color:var(--mut)}dd{margin:0;font-size:22px;font-weight:700}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:500}
+svg{display:block;width:100%;height:auto;margin-top:14px}
+.copy{margin-top:12px;min-height:44px;width:100%;background:var(--ch);color:#fff;border:0;border-radius:10px;font-weight:600;cursor:pointer}
+</style>
+<section class="card" aria-live="polite">
+<div class="big"><div class="k">Straight cut length</div><div class="v" id="cut">–</div><div class="s" id="cutS"></div></div>
+<div id="warn"></div>
+<svg id="pic" viewBox="0 0 400 260" role="img" aria-label="Set drawing"></svg>
+<dl>
+<div><dt>Travel (IP–IP)</dt><dd id="trv">–</dd></div>
+<div><dt>Advance (IP–IP)</dt><dd id="adv">–</dd></div>
+<div><dt>Take-off per bend</dt><dd id="tko">–</dd></div>
+<div><dt>Overall run, spigot to spigot</dt><dd id="ovr">–</dd></div>
+</dl>
+<div class="hint" id="order" style="margin-top:10px"></div>
+<button type="button" class="copy" id="copy">Copy result</button>
+</section>
+<style>
+.ref{grid-column:1/-1}
+.ref summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.f{font-size:14px;color:var(--mut)}
+</style>
+<section class="card ref">
+<details><summary>How it's worked out &amp; Lindab bend table</summary>
+<p class="f">Travel = offset ÷ sin(angle). Exposed duct between bends = travel − 2 × l. Cut length = exposed + 2 × insertion. Advance = offset ÷ tan(angle). All measured on the centreline. Lindab BU (pressed, Ø63–224) and BFU (segmented, Ø250–1250) bends have a centreline radius of about 1 × d, and l is published from the intersection point (IP) to the spigot end. Insertion defaults: 40 mm up to Ø224 and 60 mm from Ø250, per Lindab Safe Click. Ø355 and up default to 60 mm, so check them against your fittings.</p>
+<div class="scroll"><table id="tbl"></table></div>
+<p class="f">Sources: Lindab Safe BU and BFU data sheets. Ø112 at 45° isn't reliable in the published sheet, so its l is worked out as 0.414 × d. Always check against the label on the fitting.</p>
+</details>
+</section>
+</main>
+<script>
+{
+document.getElementById('nojs').remove();
+const BU={15:{63:14,80:13,100:13,112:25,125:16,140:18,150:20,160:21,180:24,200:26,224:30},30:{63:29,80:27,100:27,112:30,125:33,140:36,150:40,160:43,180:48,200:54,224:60},45:{63:41,80:41,100:41,125:52,140:56,150:62,160:66,180:76,200:83,224:93},60:{63:64,80:58,100:58,112:69,125:72,140:78,150:87,160:92,180:104,200:115,224:130},90:{63:100,80:105,100:100,112:120,125:125,140:140,150:150,160:160,180:180,200:200,224:225}};
+const BF={15:[33,37,39,41,47,53,59,66,74,79,83,93,105,118,132,147,165],30:[67,75,80,84,95,107,121,134,150,161,169,190,214,241,268,300,335],45:[104,116,124,130,147,166,186,207,232,249,261,294,331,373,414,464,518],60:[144,162,173,182,205,231,260,289,323,346,364,410,462,520,577,647,722],90:[250,280,300,315,355,400,450,500,560,600,630,710,800,900,1000,1120,1250]};
+const BFS=[250,280,300,315,355,400,450,500,560,600,630,710,800,900,1000,1120,1250];
+const BUS=[63,80,100,112,125,140,150,160,180,200,224];
+const SIZES=BUS.concat(BFS);
+const $=id=>document.getElementById(id);
+let ang=45;
+const isBU=d=>d<250;
+function lindabL(d,a){
+ if(isBU(d)){const v=BU[a][d];return v!=null?v:Math.round(d*Math.tan(a*Math.PI/360));}
+ return BF[a][BFS.indexOf(d)];
+}
+const insDef=d=>d<250?40:60;
+
+let st={a:45,d:200,o:300,l:null,i:null};
+try{const s=JSON.parse(localStorage.getItem('setcalc'));if(s&&SIZES.includes(s.d))st=Object.assign(st,s);}catch(e){}
+ang=st.a;$('dia').value=st.d;$('off').value=st.o;
+function fill(force){
+ const d=+$('dia').value;
+ if(force||st.l==null)$('ll').value=lindabL(d,ang);
+ if(force||st.i==null)$('li').value=insDef(d);
+}
+$('ll').value=st.l!=null?st.l:lindabL(st.d,ang);$('li').value=st.i!=null?st.i:insDef(st.d);
+function setAng(a){ang=a;for(const b of document.querySelectorAll('#angles button'))b.setAttribute('aria-pressed',+b.dataset.a===a);}
+setAng(ang);
+const f=n=>Math.round(n).toLocaleString('en-GB');
+let last='';
+function draw(a,O,T,L,cutOk){
+ const svg=$('pic');const r=a*Math.PI/180;
+ const adv=a===90?0:O/Math.tan(r);
+ const W=400,H=260,pad=40;
+ const lead=L;const totX=lead*2+adv,totY=O;
+ const s=Math.min((W-2*pad-60)/Math.max(totX,1),(H-2*pad-34)/Math.max(totY,1));
+ const x0=pad+(W-2*pad-60-totX*s)/2,y0=pad-8+(H-2*pad-34-totY*s)/2;
+ const P=[[x0,y0],[x0+lead*s,y0],[x0+(lead+adv)*s,y0+O*s],[x0+(2*lead+adv)*s,y0+O*s]];
+ const ux=Math.cos(r),uy=Math.sin(r);
+ const e1=[P[1][0]+L*s*ux,P[1][1]+L*s*uy],e2=[P[2][0]-L*s*ux,P[2][1]-L*s*uy];
+ const sw=Math.max(6,Math.min(18,+$('dia').value*s*0.9));
+ const ln=(p,q,c,w,da)=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" ${da?'stroke-dasharray="'+da+'"':''} stroke-linecap="butt"/>`;
+ const tx=(x,y,t,an)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="13" font-weight="600" fill="currentColor" text-anchor="${an||'start'}">${t}</text>`;
+ let g='';
+ g+=ln(P[0],P[1],'#e0a030',sw)+ln(P[1],e1,'#e0a030',sw);
+ if(cutOk)g+=ln(e1,e2,'#2f9e4f',sw);
+ g+=ln(e2,P[2],'#e0a030',sw)+ln(P[2],P[3],'#e0a030',sw);
+ g+=`<polyline points="${P.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>`;
+ g+=`<circle cx="${P[1][0]}" cy="${P[1][1]}" r="3.5" fill="#c0392b"/><circle cx="${P[2][0]}" cy="${P[2][1]}" r="3.5" fill="#c0392b"/>`;
+ const dx=W-pad-30;
+ g+=ln([P[1][0]+12,y0],[dx+8,y0],'currentColor',.6,'2 3')+ln([P[3][0]+4,y0+O*s],[dx+8,y0+O*s],'currentColor',.6,'2 3');
+ g+=ln([dx,y0],[dx,y0+O*s],'currentColor',1.2);
+ g+=tx(dx-6,y0+O*s/2+5,'Offset '+f(O),'end');
+ const ipl=(q,up,t)=>{const y=up?q[1]-sw/2-8:q[1]+sw/2+17;return ln([q[0],up?y+4:y-13],[q[0],up?q[1]-5:q[1]+5],'#c0392b',1)+`<text x="${q[0].toFixed(1)}" y="${y.toFixed(1)}" font-size="13" font-weight="700" fill="#c0392b" text-anchor="middle">${t}</text>`;};
+ g+=ipl(P[1],true,'IP1')+ipl(P[2],false,'IP2');
+ const mid=[(e1[0]+e2[0])/2,(e1[1]+e2[1])/2];
+ if(cutOk)g+=tx(mid[0]+14,mid[1]-6,'Cut','start');
+ g+=`<rect x="${pad}" y="${H-22}" width="12" height="12" fill="#e0a030"/>`+tx(pad+18,H-12,'Bends')+`<rect x="${pad+80}" y="${H-22}" width="12" height="12" fill="#2f9e4f"/>`+tx(pad+98,H-12,'Straight cut')+`<circle cx="${pad+196}" cy="${H-16}" r="4" fill="#c0392b"/>`+tx(pad+206,H-12,'IP = intersection point');
+ svg.innerHTML=g;
+}
+function calc(){
+ const d=+$('dia').value,O=parseFloat($('off').value),L=parseFloat($('ll').value),I=parseFloat($('li').value);
+ st={a:ang,d,o:$('off').value,l:$('ll').value===String(lindabL(d,ang))?null:$('ll').value,i:$('li').value===String(insDef(d))?null:$('li').value};
+ try{localStorage.setItem('setcalc',JSON.stringify(st));}catch(e){}
+ const code=(isBU(d)?'BU ':'BFU ')+d+' '+ang;
+ $('prod').textContent=`Lindab ${isBU(d)?'BU pressed':'BFU segmented'} bend, centreline radius ≈ ${d} mm (1 × d)`;
+ $('offErr').textContent='';
+ if(!(O>0)){$('offErr').textContent='Enter an offset greater than 0';$('cut').textContent='–';return;}
+ if(!(L>=0)||!(I>=0)){$('cut').textContent='–';return;}
+ const r=ang*Math.PI/180,T=O/Math.sin(r),adv=ang===90?0:O/Math.tan(r),exp=T-2*L,cut=exp+2*I;
+ const minO=2*L*Math.sin(r);
+ $('trv').textContent=f(T);$('adv').textContent=f(adv);$('tko').textContent=f(L);$('ovr').textContent=f(adv+2*L);
+ $('order').textContent=`Order: 2 × ${code}  ·  1 × SR ${d} cut to length`;
+ let w='';
+ if(exp<0){$('cut').innerHTML='–';$('cutS').textContent='';w=`The bends clash: at ${ang}° the smallest offset with Ø${d} bends is ${f(minO)} mm. Use a smaller angle or fit the bends straight together on a coupling.`;}
+ else{$('cut').innerHTML=f(cut)+'<small> mm</small>';$('cutS').textContent=`${f(exp)} mm exposed + ${f(I)} mm into each bend`;
+  if(exp<50)w='Very short piece: check there is room for fixings between the two bends.';}
+ $('warn').innerHTML=w?`<div class="warn">${w}</div>`:'';
+ last=`Set: 2 × ${code}°, offset ${f(O)} mm\nCut SR ${d}: ${exp<0?'bends clash':f(cut)+' mm'}\nTravel ${f(T)} · Advance ${f(adv)} · l ${f(L)} · insertion ${f(I)}`;
+ draw(ang,O,T,L,exp>=0);
+}
+function table(){
+ const A=[15,30,45,60,90];
+ $('tbl').innerHTML='<thead><tr><th>Ø</th>'+A.map(a=>`<th>${a}°</th>`).join('')+'</tr></thead><tbody>'+SIZES.map(d=>`<tr><td>${d} ${isBU(d)?'BU':'BFU'}</td>`+A.map(a=>`<td>${lindabL(d,a)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+}
+$('angles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setAng(+b.dataset.a);fill(true);calc();});
+$('dia').addEventListener('change',()=>{fill(true);calc();});
+for(const id of ['off','ll','li'])$(id).addEventListener('input',calc);
+$('reset').addEventListener('click',()=>{fill(true);calc();});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copy').textContent='Copied';}catch(e){$('copy').textContent='Copy not available here';}setTimeout(()=>$('copy').textContent='Copy result',1500);});
+table();calc();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
