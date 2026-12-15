@@ -7,8 +7,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#262c2f">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Coreair tools">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -46,7 +47,16 @@ input{width:100%;min-height:48px;font-size:18px;padding:8px 12px;border:1px soli
 .err{color:var(--warn);font-size:14px;margin-top:4px}
 [hidden]{display:none!important}
 </style>
-<div id="nojs" style="background:#fdeee6;color:#9a3b12;padding:12px 16px;font-weight:600;text-align:center">This calculator needs to be opened in a web browser (Chrome or Safari) to work, not in an email, WhatsApp or file preview.</div><header><div class="w"><h1>Rectangular duct set calculator</h1><p>Two radius bends + a straight section, measured on the centreline</p><a href="./" style="display:inline-block;margin-top:8px;color:#9fd8ae;font-size:15px">← All Coreair tools</a></div></header>
+<div id="nojs" style="background:#fdeee6;color:#9a3b12;padding:12px 16px;font-weight:600;text-align:center">This calculator needs to be opened in a web browser (Chrome or Safari) to work, not in an email, WhatsApp or file preview.</div><style>
+header{background:#fff!important;color:#262c2f!important;border-bottom:3px solid #2f9e4f!important;padding:12px 16px!important}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header .w img{height:56px;width:auto;flex:none}
+header .tt{text-align:right}
+header h1{color:#555c60!important;font-size:clamp(20px,5.2vw,30px)!important}
+header p{color:#6b7377!important;margin-top:4px!important;font-size:14px!important}
+header .tt a{color:#2f7d44!important}
+</style>
+<header><div class="w"><img src="logo.png" alt="Coreair Ventilation"><div class="tt"><h1>Rectangular duct set calculator</h1><p>Two radius bends + a straight section, measured on the centreline</p><a href="./" style="display:inline-block;margin-top:8px;color:#2f7d44;font-size:15px">← All Coreair tools</a></div></div></header>
 <main>
 <section class="card" aria-label="Inputs">
 <div class="tabs" role="tablist" id="kind"><button type="button" role="tab" data-k="r" aria-selected="true">Radius bends</button><button type="button" role="tab" data-k="q" aria-selected="false">Square bends</button></div>
