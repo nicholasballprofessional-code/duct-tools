@@ -40,8 +40,8 @@
     '<input id="ca-o" name="other" type="text" placeholder="Type your role" maxlength="60" hidden aria-label="Other role">' +
     '</fieldset>' +
     '<div class="hp" aria-hidden="true"><label for="ca-w">Website</label><input id="ca-w" name="website" type="text" tabindex="-1" autocomplete="off"></div>' +
-    '<label class="ck"><input id="ca-t" type="checkbox"> I agree to the <a href="terms.html" target="_blank" rel="noopener">terms of use</a>, and understand Powerix Labs stores my details and may pass them to third parties for work opportunities.</label>' +
-    '<label class="ck"><input id="ca-k" type="checkbox"> I\'m happy for Powerix Labs to contact me about ductwork work and opportunities. (Optional)</label>' +
+    '<label class="ck"><input id="ca-t" type="checkbox"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">terms of use</a>, and understand Powerix Labs stores my details and may pass them to third parties for work opportunities.</span></label>' +
+    '<label class="ck"><input id="ca-k" type="checkbox"><span>I\'m happy for Powerix Labs to contact me about ductwork work and opportunities. (Optional)</span></label>' +
     '<button type="submit" id="ca-b">Register and continue</button>' +
     '<div class="err" id="ca-x" role="alert"></div>' +
     '<div class="fine">Powerix Labs Ltd keeps these details in a contractor database and may share them with other construction businesses for work opportunities. See our <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</div>' +
