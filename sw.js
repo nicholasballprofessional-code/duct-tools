@@ -1,4 +1,4 @@
-const CACHE='coreair-tools-v2';
+const CACHE='powerix-tools-v5';
 const FILES=['./','index.html','set-calculator.html','rect-set-calculator.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png','logo.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
