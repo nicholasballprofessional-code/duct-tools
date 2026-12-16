@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rolling offset calculator</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Powerix Labs tools">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#16191b);--card:light-dark(#ffffff,#22272a);--ink:light-dark(#1f2427,#eef0ec);--mut:light-dark(#5b6366,#a6adb0);--line:light-dark(#d9ddd6,#353b3f);--ch:#262c2f;--gr:#1688e8;--grl:light-dark(#e3f0fc,#13283d);--warn:light-dark(#9a3b12,#ffb08a);--warnbg:light-dark(#fdeee6,#3a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ch);color:#eef0ec;padding:18px 16px 16px;border-bottom:4px solid var(--gr)}
+header .w{max-width:980px;margin:auto}
+header h1{font-size:clamp(28px,6vw,40px);font-weight:700}
+header p{margin:6px 0 0;color:#b9c0c2;font-size:15px}
+main{max-width:980px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label.l{display:block;font-weight:600;margin:14px 0 6px}
+label.l:first-child{margin-top:0}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.seg button{min-height:48px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-weight:600;font-size:17px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gr);border-color:var(--gr);color:#fff}
+select,input{width:100%;min-height:48px;font-size:18px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--gr);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{color:var(--mut);font-size:14px;margin-top:4px}
+</style>
+<div id="nojs" style="background:#fdeee6;color:#9a3b12;padding:12px 16px;font-weight:600;text-align:center">This calculator needs to be opened in a web browser (Chrome or Safari) to work, not in an email, WhatsApp or file preview.</div><style>
+header{background:#05070a!important;color:#e8eef5!important;border-bottom:3px solid #1688e8!important;padding:12px 16px!important}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header .w img{height:52px;width:auto;flex:none}
+header .tt{text-align:right}
+header h1{color:#e8eef5!important;font-size:clamp(20px,5.2vw,30px)!important}
+header p{color:#9fb3c8!important;margin-top:4px!important;font-size:14px!important}
+header .tt a{color:#4fb3ff!important}
+</style>
+<header><div class="w"><img src="logo.png" alt="Powerix Labs"><div class="tt"><h1>Rolling offset</h1><p>Round duct moving sideways and up/down at once</p><a href="./" style="display:inline-block;margin-top:8px;color:#0f6fc4;font-size:15px">← All Powerix Labs tools</a></div></div></header>
+<style>
+.big{background:var(--grl);border-radius:12px;padding:14px 16px}
+.big .k{font-weight:600;color:var(--mut);font-size:15px}
+.big .v{font-size:clamp(44px,11vw,64px);font-weight:700;line-height:1;color:var(--ink)}
+.big .v small{font-size:22px;font-weight:600;color:var(--mut)}
+.big .s{font-size:15px;color:var(--mut);margin-top:4px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
+dl div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+dt{font-size:14px;color:var(--mut)}dd{margin:0;font-size:22px;font-weight:700}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:500}
+.views{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px;margin-top:14px}
+.views figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:6px}
+.views figcaption{font-size:13px;color:var(--mut);text-align:center}
+.views svg{display:block;width:100%;height:auto}
+.copy{margin-top:12px;min-height:44px;width:100%;background:var(--ch);color:#fff;border:0;border-radius:10px;font-weight:600;cursor:pointer}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mode button{min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-weight:600;font-size:16px;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--ch);border-color:var(--ch);color:#fff}
+.ref{grid-column:1/-1}.ref summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.f{font-size:15px;color:var(--mut)}
+[hidden]{display:none!important}
+</style>
+<main>
+<section class="card" aria-label="Inputs">
+<span class="l" id="mL" style="display:block;font-weight:600;margin:0 0 6px">Solve for</span>
+<div class="mode" role="group" aria-labelledby="mL" id="mode"><button type="button" data-m="s" aria-pressed="true">Cut length</button><button type="button" data-m="a">Bend angle</button></div>
+<label class="l" for="dia">Duct size Ø (mm)</label>
+<select id="dia"></select>
+<div class="hint" id="prod"></div>
+<div class="row2">
+<div><label class="l" for="h">Side offset (mm)</label><input id="h" type="number" inputmode="decimal" min="0" value="300"></div>
+<div><label class="l" for="v">Rise or drop (mm)</label><input id="v" type="number" inputmode="decimal" min="0" value="400"></div>
+</div>
+<div class="hint">Both centre to centre. Side = how far it moves across; rise/drop = how far it moves up or down.</div>
+<div id="angBox">
+<label class="l" id="angL">Bend angle</label>
+<div class="seg" role="group" aria-labelledby="angL" id="angles"><button type="button" data-a="15">15°</button><button type="button" data-a="30">30°</button><button type="button" data-a="45" aria-pressed="true">45°</button><button type="button" data-a="60">60°</button><button type="button" data-a="90">90°</button></div>
+</div>
+<div id="advBox" hidden>
+<label class="l" for="adv">Run available, IP to IP along the duct (mm)</label>
+<input id="adv" type="number" inputmode="decimal" min="1" value="500">
+<div class="hint">Works out the exact bend angle. Lindab bends come in 15/30/45/60/90°, so it also shows the nearest stock angle.</div>
+</div>
+<div class="row2">
+<div><label class="l" for="ll">Bend take-off l (mm)</label><input id="ll" type="number" inputmode="decimal" min="0"></div>
+<div><label class="l" for="li">Insertion each end (mm)</label><input id="li" type="number" inputmode="decimal" min="0"></div>
+</div>
+<div class="hint">Auto-filled from the Lindab tables for the size and angle. Overwrite them if your fittings differ.</div>
+<div class="err" id="err" style="color:var(--warn);font-size:14px;margin-top:6px"></div>
+</section>
+<section class="card" aria-live="polite">
+<div class="big"><div class="k" id="bigK">Straight cut length</div><div class="v" id="big">–</div><div class="s" id="bigS"></div></div>
+<div id="warn"></div>
+<div class="views">
+<figure><svg id="end" viewBox="0 0 200 200" role="img" aria-label="End view showing the roll"></svg><figcaption>End view, looking along the duct</figcaption></figure>
+<figure><svg id="pic" viewBox="0 0 300 200" role="img" aria-label="Set drawn in its true plane"></svg><figcaption>The set in its true (rolled) plane</figcaption></figure>
+</div>
+<dl>
+<div><dt>True offset</dt><dd id="rT">–</dd></div>
+<div><dt>Roll (from vertical)</dt><dd id="rR">–</dd></div>
+<div><dt>Bend angle</dt><dd id="rA">–</dd></div>
+<div><dt>Travel (IP–IP)</dt><dd id="rTr">–</dd></div>
+<div><dt>Run / advance (IP–IP)</dt><dd id="rV">–</dd></div>
+<div><dt>Take-off per bend</dt><dd id="rK">–</dd></div>
+</dl>
+<div class="hint" id="order" style="margin-top:10px"></div>
+<button type="button" class="copy" id="copy">Copy result</button>
+</section>
+<section class="card ref">
+<details><summary>How it's worked out</summary>
+<p class="f">True offset = √(side² + rise²), Pythagoras across the end view. Roll = tan⁻¹(side ÷ rise), the angle to turn both bends from vertical so they point along the true offset. With no side offset it's a plain vertical set (roll 0°); with no rise it's a plain horizontal set (roll 90°).</p>
+<p class="f">Then it's a normal set in the rolled plane: travel = true offset ÷ sin(bend angle), advance = true offset ÷ tan(bend angle), cut length = travel − 2 × l + 2 × insertion. Working back: bend angle = tan⁻¹(true offset ÷ run).</p>
+<p class="f">Bend take-off l and insertion come from the Lindab Safe BU (Ø63–224) and BFU (Ø250–1250) data sheets, centreline radius ≈ 1 × d. Always check against the fittings on site.</p>
+</details>
+</section>
+</main>
+<script>
+{
+document.getElementById('nojs').remove();
+const BU={15:{63:14,80:13,100:13,112:25,125:16,140:18,150:20,160:21,180:24,200:26,224:30},30:{63:29,80:27,100:27,112:30,125:33,140:36,150:40,160:43,180:48,200:54,224:60},45:{63:41,80:41,100:41,125:52,140:56,150:62,160:66,180:76,200:83,224:93},60:{63:64,80:58,100:58,112:69,125:72,140:78,150:87,160:92,180:104,200:115,224:130},90:{63:100,80:105,100:100,112:120,125:125,140:140,150:150,160:160,180:180,200:200,224:225}};
+const BF={15:[33,37,39,41,47,53,59,66,74,79,83,93,105,118,132,147,165],30:[67,75,80,84,95,107,121,134,150,161,169,190,214,241,268,300,335],45:[104,116,124,130,147,166,186,207,232,249,261,294,331,373,414,464,518],60:[144,162,173,182,205,231,260,289,323,346,364,410,462,520,577,647,722],90:[250,280,300,315,355,400,450,500,560,600,630,710,800,900,1000,1120,1250]};
+const BFS=[250,280,300,315,355,400,450,500,560,600,630,710,800,900,1000,1120,1250];
+const BUS=[63,80,100,112,125,140,150,160,180,200,224];
+
+const SIZES=BUS.concat(BFS),$=id=>document.getElementById(id),isBU=d=>d<250,rad=x=>x*Math.PI/180;
+const f=n=>Math.round(n).toLocaleString('en-GB'),fa=n=>(Math.round(n*10)/10).toLocaleString('en-GB')+'°';
+function lindabL(d,a){if(isBU(d)){const v=BU[a]&&BU[a][d];return v!=null?v:Math.round(d*Math.tan(rad(a)/2));}return BF[a][BFS.indexOf(d)];}
+const insDef=d=>d<250?40:60, STOCK=[15,30,45,60,90];
+$('dia').innerHTML=SIZES.map(d=>`<option value="${d}"${d===200?' selected':''}>Ø${d} — ${isBU(d)?'BU pressed':'BFU segmented'}</option>`).join('');
+let mode='s',ang=45,lockL=false,lockI=false,last='';
+try{const s=JSON.parse(localStorage.getItem('rollset'));if(s){['dia','h','v','adv'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});mode=s.mode||'s';ang=s.ang||45;}}catch(e){}
+function press(sel,attr,val){for(const b of document.querySelectorAll(sel+' button'))b.setAttribute('aria-pressed',b.dataset[attr]===String(val));}
+function stockFor(a){return STOCK.reduce((p,c)=>Math.abs(c-a)<Math.abs(p-a)?c:p,STOCK[0]);}
+function drawEnd(H,V){const s=$('end'),m=Math.max(H,V,1),k=130/m,ox=40,oy=170,x=ox+H*k,y=oy-V*k;
+ s.innerHTML=`<line x1="${ox}" y1="${oy}" x2="${x}" y2="${oy}" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="${x}" y1="${oy}" x2="${x}" y2="${y}" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="${ox}" y1="${oy}" x2="${x}" y2="${y}" stroke="#1688e8" stroke-width="4"/><circle cx="${ox}" cy="${oy}" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="${x}" cy="${y}" r="9" fill="none" stroke="currentColor" stroke-width="2"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-60}" stroke="#c0392b" stroke-width="1" stroke-dasharray="3 3"/><text x="${(ox+x)/2}" y="${oy+18}" font-size="12" text-anchor="middle" fill="currentColor">Side ${f(H)}</text><text x="${Math.min(x+6,150)}" y="${(oy+y)/2}" font-size="12" fill="currentColor">Rise ${f(V)}</text><text x="${(ox+x)/2-8}" y="${(oy+y)/2-6}" font-size="12" font-weight="700" fill="#1688e8" text-anchor="end">True ${f(Math.hypot(H,V))}</text>`;}
+function drawSet(a,T,L,ok){const s=$('pic'),r=rad(a),adv=a>=90?0:T/Math.tan(r),W=300,Hh=200,pad=24,totX=2*L+adv,sc=Math.min((W-2*pad)/Math.max(totX,1),(Hh-2*pad)/Math.max(T,1)),x0=pad+((W-2*pad)-totX*sc)/2,y0=pad+((Hh-2*pad)-T*sc)/2;
+ const P=[[x0,y0],[x0+L*sc,y0],[x0+(L+adv)*sc,y0+T*sc],[x0+(2*L+adv)*sc,y0+T*sc]],u=[Math.cos(r),Math.sin(r)],e1=[P[1][0]+L*sc*u[0],P[1][1]+L*sc*u[1]],e2=[P[2][0]-L*sc*u[0],P[2][1]-L*sc*u[1]],ln=(p,q,c,w)=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${c}" stroke-width="${w}"/>`;
+ s.innerHTML=ln(P[0],P[1],'#e0a030',10)+ln(P[1],e1,'#e0a030',10)+(ok?ln(e1,e2,'#1688e8',10):'')+ln(e2,P[2],'#e0a030',10)+ln(P[2],P[3],'#e0a030',10)+`<circle cx="${P[1][0]}" cy="${P[1][1]}" r="3.5" fill="#c0392b"/><circle cx="${P[2][0]}" cy="${P[2][1]}" r="3.5" fill="#c0392b"/><text x="${P[1][0]}" y="${P[1][1]-9}" font-size="11" font-weight="700" fill="#c0392b" text-anchor="middle">IP1</text><text x="${P[2][0]}" y="${P[2][1]+18}" font-size="11" font-weight="700" fill="#c0392b" text-anchor="middle">IP2</text>`;}
+function calc(){
+ const d=+$('dia').value,H=parseFloat($('h').value)||0,V=parseFloat($('v').value)||0,T=Math.hypot(H,V);
+ $('angBox').hidden=mode!=='s';$('advBox').hidden=mode!=='a';$('err').textContent='';$('warn').innerHTML='';
+ try{localStorage.setItem('rollset',JSON.stringify({dia:$('dia').value,h:$('h').value,v:$('v').value,adv:$('adv').value,mode,ang}))}catch(e){}
+ $('prod').textContent=`Lindab ${isBU(d)?'BU pressed':'BFU segmented'} bends, centreline radius ≈ ${d} mm`;
+ if(!(T>0)){$('err').textContent='Enter a side offset, a rise/drop, or both';$('big').textContent='–';return;}
+ let A,exact=null;
+ if(mode==='s')A=ang;else{const R=parseFloat($('adv').value);if(!(R>0)){$('err').textContent='Enter the run available';$('big').textContent='–';return;}exact=Math.atan2(T,R)*180/Math.PI;A=stockFor(exact);}
+ if(!lockL)$('ll').value=lindabL(d,A);if(!lockI)$('li').value=insDef(d);
+ const L=parseFloat($('ll').value)||0,I=parseFloat($('li').value)||0,r=rad(A),tr=T/Math.sin(r),adv=A>=90?0:T/Math.tan(r),exp=tr-2*L,cut=exp+2*I,roll=Math.atan2(H,V)*180/Math.PI,ok=exp>=0;
+ if(mode==='s'){$('bigK').textContent='Straight cut length';$('big').innerHTML=ok?f(cut)+'<small> mm</small>':'–';$('bigS').textContent=ok?`${f(exp)} mm exposed + ${f(I)} mm into each bend · roll ${fa(roll)}`:'';}
+ else{$('bigK').textContent='Bend angle needed';$('big').innerHTML=fa(exact).replace('°','<small>°</small>');$('bigS').textContent=`Nearest Lindab bend: ${A}° → cut ${ok?f(cut)+' mm':'n/a'}, run ${f(adv)} mm`;}
+ if(!ok)$('warn').innerHTML=`<div class="warn">The bends clash at ${A}°: the smallest true offset for Ø${d} bends is ${f(2*L*Math.sin(r))} mm. Use a smaller angle.</div>`;
+ else if(mode==='a'&&Math.abs(exact-A)>2)$('warn').innerHTML=`<div class="warn">No stock bend matches ${fa(exact)} exactly. With ${A}° bends the run becomes ${f(adv)} mm instead.</div>`;
+ $('rT').textContent=f(T);$('rR').textContent=fa(roll);$('rA').textContent=A+'°';$('rTr').textContent=f(tr);$('rV').textContent=f(adv);$('rK').textContent=f(L);
+ $('order').textContent=`Order: 2 × ${isBU(d)?'BU':'BFU'} ${d} ${A} · 1 × SR ${d} cut to length · roll both bends ${fa(roll)} from vertical`;
+ drawEnd(H,V);drawSet(A,T,L,ok);
+ last=`Rolling offset Ø${d}: side ${f(H)}, rise ${f(V)} → true offset ${f(T)}\nRoll ${fa(roll)} from vertical, ${A}° bends\nCut SR ${d}: ${ok?f(cut)+' mm':'bends clash'}\nTravel ${f(tr)} · Run ${f(adv)} · l ${f(L)} · insertion ${f(I)}`;
+}
+press('#mode','m',mode);press('#angles','a',ang);
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;press('#mode','m',mode);lockL=false;calc();});
+$('angles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ang=+b.dataset.a;press('#angles','a',ang);lockL=false;calc();});
+$('dia').addEventListener('change',()=>{lockL=lockI=false;calc();});
+['h','v','adv'].forEach(k=>$(k).addEventListener('input',calc));
+$('ll').addEventListener('input',()=>{lockL=true;calc();});$('li').addEventListener('input',()=>{lockI=true;calc();});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copy').textContent='Copied';}catch(e){$('copy').textContent='Copy not available here';}setTimeout(()=>$('copy').textContent='Copy result',1500);});
+calc();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script src="gate.js"></script>
+</body>
+</html>
