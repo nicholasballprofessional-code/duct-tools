@@ -1,5 +1,5 @@
-const CACHE='powerix-tools-v7';
-const FILES=['./','index.html','set-calculator.html','rect-set-calculator.html','rolling-offset.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png','logo.png','gate.js','privacy.html','terms.html'];
+const CACHE='powerix-tools-v8';
+const FILES=['./','index.html','set-calculator.html','rect-set-calculator.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png','logo.png','gate.js','privacy.html','terms.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
