@@ -1,0 +1,44 @@
+POWERIX LABS TOOLS - FITTERS GROUP POST (3 versions)
+
+=== Site banter ===
+Lads 👋
+
+How many times have you cut a straight for a set, offered it up and it's 40mm out because some genius worked it off the back of a fag packet? 🙋‍♂️
+
+Sorted it. Free calculator for your phone:
+
+✅ Round sets – Lindab BU/BFU bends built in, gives you the cut length straight off
+✅ Rectangular – radius or square bends, throats and all
+✅ Got the gap but not the angle? It works it backwards for you
+✅ Works with NO signal once it's on your phone – plant rooms, basements, risers, wherever
+
+No app store, no subscription, no faff. Quick one-time sign-up then it's yours.
+
+👉 nicholasballprofessional-code.github.io/duct-tools
+
+Stick it on your home screen and stop guessing. Drop a comment if you want anything else adding 🔧
+
+=== Bit crude ===
+Still working your sets out with a tape, a pencil and a prayer? 😂
+
+Made a free calculator because I was sick of watching good duct get butchered by bad maths.
+
+Put in your size, offset and angle and it spits out your cut length. Round (Lindab bends built in) and rectangular (radius or square). Don't know the angle? Bang in what you've got and it'll work it out.
+
+Works with zero signal once it's saved – so no excuses when you're stuck in a basement with one bar and a moody supervisor.
+
+Free. Quick sign-up first time, then it's on your phone for good.
+
+👉 nicholasballprofessional-code.github.io/duct-tools
+
+Save yourself the rework and the bollocking 🔧
+
+=== Short and sharp ===
+Free duct set calculator for fitters 🔧
+
+Round (Lindab) or rectangular (radius/square). Gives you cut lengths, travel, advance – or works the angle backwards. Works offline once it's on your phone.
+
+Quick sign-up, then it's yours:
+👉 nicholasballprofessional-code.github.io/duct-tools
+
+No more off-the-fag-packet sets.
